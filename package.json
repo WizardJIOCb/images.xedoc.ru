@@ -11,5 +11,10 @@
     "dev:worker": "pnpm --filter @images/worker dev",
     "db:generate": "pnpm --filter @images/db db:generate",
     "db:push": "pnpm --filter @images/db db:push"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite": "6.4.6"
+    }
   }
 }
