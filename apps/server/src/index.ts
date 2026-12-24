@@ -125,7 +125,7 @@ function buildObjectReferenceInstruction(prompt: string) {
 }
 
 async function buildServer() {
-  await seedDatabase(env.DATABASE_URL);
+  if (process.env.WZ_SKIP_SEED !== "1") await seedDatabase(env.DATABASE_URL);
   await ensureUploadDirs(env.UPLOAD_DIR);
   await mkdir(path.join(env.UPLOAD_DIR, "generated"), { recursive: true });
 
@@ -136,7 +136,7 @@ async function buildServer() {
     bodyLimit: 100 * 1024 * 1024
   });
 
-  await app.register(cors, { origin: true });
+  await app.register(cors, { origin: new URL(env.APP_URL).origin });
   await app.register(multipart);
   await app.register(fastifyStatic, {
     root: path.resolve(env.UPLOAD_DIR),
@@ -640,7 +640,7 @@ async function buildServer() {
 
 async function main() {
   const app = await buildServer();
-  await app.listen({ port: env.PORT, host: "0.0.0.0" });
+  await app.listen({ port: env.PORT, host: "127.0.0.1" });
 }
 
 main().catch((error) => {

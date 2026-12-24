@@ -6,9 +6,14 @@ import { downloadImage, getHistory, loadWorkflowTemplate, queuePrompt, renderWor
 import { Jimp } from "jimp";
 import { fetch } from "undici";
 
+const workerSecret = process.env.WORKER_SECRET;
+if (!workerSecret || workerSecret.length < 32) {
+  throw new Error("WORKER_SECRET must contain at least 32 characters");
+}
+
 const env = {
   workerServerUrl: process.env.WORKER_SERVER_URL ?? "http://localhost:3025",
-  workerSecret: process.env.WORKER_SECRET ?? "change_me",
+  workerSecret,
   comfyUrl: process.env.COMFYUI_URL ?? "http://127.0.0.1:8188",
   workerName: process.env.WORKER_NAME ?? "home-4070ti",
   workflowRoot: process.env.COMFYUI_WORKFLOW_ROOT
